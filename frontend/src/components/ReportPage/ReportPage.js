@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import useWallet from '../../hooks/useWallet';
 import './ReportPage.css';
 
+
+
 export default function ReportPage() {
   const navigate = useNavigate();
   const wallet = useWallet();
