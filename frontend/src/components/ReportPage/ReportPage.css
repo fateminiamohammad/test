@@ -89,6 +89,67 @@
   max-width: 120px;
 }
 
+.wallet-connect-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1em;
+  background-color: #121417;
+  gap: 0.5em;
+}
+
+.wallet-connected {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.wallet-address {
+  padding: 0.5rem 1rem;
+  background-color: #2C2F36;
+  border-radius: 8px;
+  color: #F9B64D;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.btn-connect {
+  height: 42px;
+  padding: 0 1.5rem;
+  background-color: #F9B64D;
+  color: black;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-connect:hover {
+  background-color: #FBBF24;
+}
+
+.btn-connect:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-disconnect {
+  height: 42px;
+  padding: 0 1.5rem;
+  background-color: #6c757d;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-disconnect:hover {
+  background-color: #5a6268;
+}
+
 @media(max-width: 768px) {
   .report-form {
     flex-direction: column;
@@ -98,7 +159,9 @@
 
   .report-form input,
   .report-form select,
-  .btn-primary {
+  .btn-primary,
+  .btn-connect,
+  .btn-disconnect {
     width: 100%;
     max-width: none;
   }

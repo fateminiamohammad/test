@@ -5,10 +5,7 @@ const connectDB = async () => {
     if (process.env.MONGO_URI != null) {
     const mongoURI = process.env.MONGO_URI;
 
-    await mongoose.connect(mongoURI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    await mongoose.connect(mongoURI);
     }
   } catch (error) {
     throw new Error('Failed to connect to MongoDB: ' + error.message);

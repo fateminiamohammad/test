@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import useWallet from '../../hooks/useWallet';
 import './ReportPage.css';
 
 export default function ReportPage() {
   const navigate = useNavigate();
+  const wallet = useWallet();
   const [walletAddress, setWalletAddress] = useState('');
   const [chain, setChain] = useState('bitcoin');
   const [report, setReport] = useState(null);
@@ -54,6 +56,28 @@ export default function ReportPage() {
         </button>
         <h1>Wallet Report</h1>
       </header>
+
+      <div className="wallet-connect-section">
+        {!wallet.walletAddress ? (
+          <button
+            className="btn-connect"
+            onClick={wallet.connectWallet}
+            disabled={wallet.isConnecting}
+          >
+            {wallet.isConnecting ? 'Connecting...' : 'Connect Wallet'}
+          </button>
+        ) : (
+          <div className="wallet-connected">
+            <span className="wallet-address">
+              {wallet.walletAddress.slice(0, 6)}...{wallet.walletAddress.slice(-4)}
+            </span>
+            <button className="btn-disconnect" onClick={wallet.disconnectWallet}>
+              Disconnect
+            </button>
+          </div>
+        )}
+        {wallet.error && <p className="error">{wallet.error}</p>}
+      </div>
 
       <form className="report-form" onSubmit={handleSubmit}>
         <input
